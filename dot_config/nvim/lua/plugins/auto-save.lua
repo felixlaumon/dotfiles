@@ -1,3 +1,3 @@
 return {
-  { "pocco81/auto-save.nvim" },
+  { "okuuva/auto-save.nvim" },
 }

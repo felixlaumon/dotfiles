@@ -3,7 +3,6 @@ return {
     "mason-org/mason.nvim",
     opts = {
       ensure_installed = {
-        "black",
         "isort",
         "pyright",
         "ruff",
@@ -18,14 +17,6 @@ return {
     opts = {
       formatters_by_ft = {
         ["python"] = { "ruff_format", "ruff_organize_imports" },
-      },
-      formatters = {
-        black = {
-          prepend_args = {
-            "--line-length",
-            "120",
-          },
-        },
       },
     },
   },

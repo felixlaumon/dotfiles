@@ -20,6 +20,8 @@ alias k=kubectl
 # server
 alias h2="ssh -C -R 8378:localhost:8378 -t felixlau@hydrogen 'tmux new-session -A -s default'"
 alias he="ssh -C -R 8378:localhost:8378 -t felixlau@helium 'tmux new-session -A -s default'"
+alias n2="ssh -C -R 8378:localhost:8378 -t felixlau@nitrogen 'tmux new-session -A -s default'"
+alias ne="ssh -C -R 8378:localhost:8378 -t felixlau@neon 'tmux new-session -A -s default'"
 
 # chezmoi
 alias cm="chezmoi"
@@ -48,20 +50,20 @@ function dcupf() {
 function run_nb() {
     file=$(mktemp)
     jupyter nbconvert --to python $1 --output $file && ipython $file.py
-    rm $file
+    rm -f $file $file.py
 }
 
 function pip_install_neovim_toolchain() {
     pip install -U \
         neovim flake8 pylint black pyright typing-extensions \
-        ruff ruff-lsp
+        ruff
 }
 
 function pip_install_toolchain() {
     pip_install_neovim_toolchain
     pip install -U \
         ipython ipdb \
-        jupyter notebook jupyter_contrib_nbextensions \
+        jupyter notebook \
         numpy pandas matplotlib seaborn scikit-learn scikit-image \
         tqdm \
         pandas-stubs \

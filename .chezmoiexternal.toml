@@ -13,13 +13,6 @@
     refreshPeriod = "24h"
     exclude = ["sources/**/*"]
 
-["tools/z"]
-    type = "archive"
-    url = "https://github.com/rupa/z/archive/master.tar.gz"
-    exact = true
-    stripComponents = 1
-    refreshPeriod = "24h"
-
 # [".config/wezterm/wezterm-session-manager"]
 #     type = "archive"
 #     url = "https://github.com/danielcopper/wezterm-session-manager/archive/master.tar.gz"

@@ -1,7 +1,8 @@
 font-family = "JetBrains Mono"
 font-size = 12
 adjust-cell-height = -1
-adjust-cell-width = -2
+adjust-cell-width = -1
+auto-update-channel = tip
 
 theme = tokyonight_night
 
@@ -13,3 +14,14 @@ macos-titlebar-style = tabs
 cursor-click-to-move = true
 
 keybind = shift+enter=text:\n
+keybind = global:alt+backquote=toggle_quick_terminal
+
+# keybind = ctrl+h=goto_split:left
+# keybind = ctrl+j=goto_split:bottom
+# keybind = ctrl+k=goto_split:top
+# keybind = ctrl+l=goto_split:right
+
+# keybind = ctrl+a>v=new_split:right
+# keybind = ctrl+a>h=new_split:down
+# keybind = ctrl+a>z=toggle_split_zoom
+# keybind = ctrl+a>r=reload_config

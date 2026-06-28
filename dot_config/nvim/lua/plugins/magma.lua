@@ -16,7 +16,7 @@ return {
     dependencies = {
       {
         "3rd/image.nvim",
-        config = {
+        opts = {
           backend = "kitty",
           max_width = 100,
           max_height = 12,
