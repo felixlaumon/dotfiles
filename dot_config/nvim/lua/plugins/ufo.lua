@@ -20,16 +20,28 @@ return {
       }
       local language_servers = require("lspconfig").util.available_servers()
       for _, ls in ipairs(language_servers) do
-        require("lspconfig")[ls].setup {
+        require("lspconfig")[ls].setup({
           capabilities = capabilities,
-        }
+        })
       end
       require("ufo").setup()
     end,
 
     keys = {
-      { "zO", function() require("ufo").openAllFolds() end,  desc = "Open all folds" },
-      { "zC", function() require("ufo").closeAllFolds() end, desc = "Close all folds" },
+      {
+        "zO",
+        function()
+          require("ufo").openAllFolds()
+        end,
+        desc = "Open all folds",
+      },
+      {
+        "zC",
+        function()
+          require("ufo").closeAllFolds()
+        end,
+        desc = "Close all folds",
+      },
     },
   },
 }

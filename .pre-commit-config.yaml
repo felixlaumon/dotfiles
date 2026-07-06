@@ -1,0 +1,31 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+
+  - repo: https://github.com/JohnnyMorganz/stylua
+    rev: v2.0.2
+    hooks:
+      - id: stylua
+        args: [--config-path, dot_config/nvim/stylua.toml]
+
+  - repo: local
+    hooks:
+      - id: zsh-syntax
+        name: zsh syntax check
+        entry: zsh -n
+        language: system
+        files: '^dot_(zshenv|aliases)$'
+        types: [text]
+
+      - id: tests
+        name: smoke tests (Arch)
+        entry: test/run-test.sh
+        language: system
+        files: '^(dot_|\.chezmoiexternal)'
+        pass_filenames: false
+        stages: [pre-push]

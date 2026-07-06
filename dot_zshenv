@@ -11,7 +11,7 @@ export XDG_CONFIG_HOME="$HOME/.config"
 ZGEN_RESET_ON_CHANGE=(${HOME}/.zshrc ${HOME}/.zshrc.local ${HOME}/.zshenv ${HOME}/.zshenv.local)
 
 # Override system executables with local ones
-export PATH=$HOME/local/bin:$HOME/.local/bin:$PATH
+export PATH=$HOME/.cargo/bin:$HOME/local/bin:$HOME/.local/bin:$PATH
 export LD_LIBRARY_PATH=$HOME/local/lib:$LD_LIBRARY_PATH
 export LD_RUN_PATH=$HOME/local/lib:$LD_RUN_PATH
 
@@ -25,9 +25,10 @@ export CUDA_DEVICE_ORDER=PCI_BUS_ID  # Match nvidia-smi device id with CUDA
 export FZF_DEFAULT_COMMAND='ag -g ""'
 
 # Utilities
-export PATH=$PATH:$HOME/.bin
+export PATH=$PATH:$HOME/.bin:$HOME/.bun/bin
 
 export LC_ALL=en_US.UTF-8
 export LANG=en_US.UTF-8
+
 
 [[ -f ~/.zshenv.local ]] && source ~/.zshenv.local

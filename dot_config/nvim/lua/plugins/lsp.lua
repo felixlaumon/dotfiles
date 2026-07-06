@@ -39,11 +39,11 @@ return {
         providers = {
           path = {
             opts = {
-              show_hidden_files_by_default = true
-            }
-          }
-        }
-      }
+              show_hidden_files_by_default = true,
+            },
+          },
+        },
+      },
     },
   },
 }

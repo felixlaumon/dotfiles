@@ -136,6 +136,12 @@ set-environment -g 'IGNOREEOF' 2
 set -g focus-events on
 setw -g aggressive-resize on
 
+# Bind shift-enter for opencode
+bind -n S-Enter send-keys -H 1b 5b 31 33 3b 32 75
+
+# For Pi
+set -g extended-keys on
+
 # Local config
 if-shell "[ -f ~/.tmux.conf.local ]" 'source ~/.tmux.conf.local'
 

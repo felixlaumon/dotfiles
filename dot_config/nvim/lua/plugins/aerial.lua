@@ -17,7 +17,14 @@ return {
       },
     },
     keys = {
-      { "<leader>t", function() require("aerial").toggle() end, silent = true, desc = "Toggle Aerial" },
+      {
+        "<leader>t",
+        function()
+          require("aerial").toggle()
+        end,
+        silent = true,
+        desc = "Toggle Aerial",
+      },
     },
   },
 }

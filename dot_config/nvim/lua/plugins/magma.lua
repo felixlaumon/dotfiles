@@ -4,7 +4,7 @@ return {
     opts = {
       spec = {
         { "<leader>m", group = "molten" },
-      }
+      },
     },
   },
 
