@@ -22,7 +22,7 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/cuda/lib64/:/usr/local/cuda/e
 export CUDA_DEVICE_ORDER=PCI_BUS_ID  # Match nvidia-smi device id with CUDA
 
 # FZF
-export FZF_DEFAULT_COMMAND='ag -g ""'
+export FZF_DEFAULT_COMMAND='rg --files --hidden --glob "!.git"'
 
 # Utilities
 export PATH=$PATH:$HOME/.bin:$HOME/.bun/bin
