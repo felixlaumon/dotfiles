@@ -52,10 +52,10 @@ if ! zgenom saved; then
     # completions
     zgenom load joshskidmore/zsh-fzf-history-search
     zgenom load zsh-users/zsh-autosuggestions
-    zgenom load zsh-users/zsh-completions src
+    zgenom load zsh-users/zsh-completions src --completion
 
     # Theme
-    zgenom load spaceship-prompt/spaceship-prompt spaceship
+    zgenom load spaceship-prompt/spaceship-prompt spaceship.zsh
 
     # save all to init script
     zgenom save

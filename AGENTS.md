@@ -1,4 +1,4 @@
-# CLAUDE.md
+# AGENTS.md
 
 This repository is Felix's personal dotfiles managed by chezmoi.
 

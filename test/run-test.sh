@@ -2,17 +2,20 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-IMAGE="dotfiles-test-arch"
 REPO_ROOT="$(cd .. && pwd)"
 
-echo "=== Building Docker image: $IMAGE ==="
-docker build -t "$IMAGE" -f Dockerfile.arch .
+for distro in arch debian ubuntu fedora; do
+    image="dotfiles-test-$distro"
+    dockerfile="Dockerfile.$distro"
 
-echo ""
-echo "=== Running tests ==="
-docker run --rm \
-    -e CHEZMOI_SOURCE=/chezmoi-src \
-    -v "$REPO_ROOT:/chezmoi-src:ro" \
-    -v "$PWD/dotfiles.bats:/home/testuser/dotfiles.bats:ro" \
-    "$IMAGE" \
-    bats /home/testuser/dotfiles.bats
+    echo "=== Building Docker image: $image ==="
+    docker build -t "$image" -f "$dockerfile" .
+
+    echo "=== Running tests: $distro ==="
+    docker run --rm \
+        -e CHEZMOI_SOURCE=/chezmoi-src \
+        -v "$REPO_ROOT:/chezmoi-src:ro" \
+        -v "$PWD/dotfiles.bats:/home/testuser/dotfiles.bats:ro" \
+        "$image" \
+        bats /home/testuser/dotfiles.bats
+done

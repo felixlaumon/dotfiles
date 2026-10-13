@@ -1,0 +1,9 @@
+# Patterns of target files to remove.
+# chezmoi apply will delete matching targets from the destination.
+# Templates supported — you can scope per machine:
+#   {{ if eq .chezmoi.hostname "arch" }}.config/stale-app{{ end }}
+# Negative matches (!) are never removed.
+# Targets in .chezmoiignore are never removed.
+
+# Example entry (commented — no actual file to remove right now):
+# .config/some-old-app

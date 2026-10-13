@@ -3,18 +3,11 @@ FROM archlinux:latest
 RUN pacman -Syu --noconfirm && \
     pacman -S --noconfirm \
         chezmoi \
-        zsh \
-        tmux \
-        neovim \
-        git \
-        curl \
-        unzip \
         bats \
         bats-assert \
         bats-support \
     && pacman -Scc --noconfirm
 
-RUN useradd -m -s /usr/bin/zsh testuser
-
-USER testuser
+ENV HOME=/home/testuser
+RUN mkdir -p "$HOME"
 WORKDIR /home/testuser

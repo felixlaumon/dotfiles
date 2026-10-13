@@ -1,0 +1,117 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+{{- if eq .chezmoi.os "darwin" }}
+brew install fzf git neovim ripgrep tig tmux unzip zoxide zsh
+{{- else if eq .chezmoi.os "linux" }}
+run_privileged() {
+  if [ "$(id -u)" -eq 0 ]; then
+    "$@"
+  else
+    sudo "$@"
+  fi
+}
+
+package_is_installed() {
+  case "{{ .chezmoi.osRelease.id }}" in
+    arch) pacman -Qq "$1" >/dev/null 2>&1 ;;
+    fedora) rpm -q "$1" >/dev/null 2>&1 ;;
+    debian|ubuntu)
+      dpkg-query -W -f='${db:Status-Status}' "$1" 2>/dev/null | grep -qx installed
+      ;;
+  esac
+}
+
+case "{{ .chezmoi.osRelease.id }}" in
+  arch)
+    package_manager=pacman
+    ;;
+  fedora)
+    package_manager=dnf
+    ;;
+  debian|ubuntu)
+    package_manager=apt-get
+    ;;
+  *)
+    printf 'Automatic package installation is not configured for Linux distribution: %s\n' \
+      "{{ .chezmoi.osRelease.id }}" >&2
+    exit 1
+    ;;
+esac
+
+packages=(curl fzf git neovim ripgrep tig tmux unzip zoxide zsh)
+missing_packages=()
+for package in "${packages[@]}"; do
+  if ! package_is_installed "$package"; then
+    missing_packages+=("$package")
+  fi
+done
+
+if ((${#missing_packages[@]})); then
+  if [[ "$package_manager" == "apt-get" ]]; then
+    run_privileged apt-get update
+    run_privileged apt-get install -y "${missing_packages[@]}"
+  elif [[ "$package_manager" == "dnf" ]]; then
+    run_privileged dnf install -y "${missing_packages[@]}"
+  else
+    run_privileged pacman -S --needed --noconfirm "${missing_packages[@]}"
+  fi
+fi
+
+if [[ "{{ .chezmoi.osRelease.id }}" == "debian" || "{{ .chezmoi.osRelease.id }}" == "ubuntu" ]]; then
+  mkdir -p "$HOME/.local/bin"
+  installed_nvim_version=$(nvim --version | sed -n '1s/^NVIM v//p')
+  minimum_nvim_version=0.11.2
+  oldest_version=$(printf '%s\n' "$minimum_nvim_version" "$installed_nvim_version" | sort -V | head -n1)
+
+  if [[ "$oldest_version" != "$minimum_nvim_version" ]]; then
+    case "$(uname -m)" in
+      x86_64) nvim_archive=nvim-linux-x86_64.tar.gz ;;
+      aarch64|arm64) nvim_archive=nvim-linux-arm64.tar.gz ;;
+      *)
+        printf 'Neovim %s or newer is required; no upstream archive is configured for %s\n' \
+          "$minimum_nvim_version" "$(uname -m)" >&2
+        exit 1
+        ;;
+    esac
+
+    nvim_installer=$(mktemp)
+    nvim_dir="$HOME/.local/opt/nvim"
+    mkdir -p "$nvim_dir"
+    curl -fsSL "https://github.com/neovim/neovim/releases/download/stable/$nvim_archive" -o "$nvim_installer"
+    tar -xzf "$nvim_installer" --strip-components=1 -C "$nvim_dir"
+    rm -f "$nvim_installer"
+    ln -sfn "$nvim_dir/bin/nvim" "$HOME/.local/bin/nvim"
+  fi
+fi
+{{- end }}
+
+mkdir -p "$HOME/.local/bin"
+if command -v n >/dev/null 2>&1; then
+  n_command=$(command -v n)
+else
+  curl -fsSL https://raw.githubusercontent.com/tj/n/master/bin/n -o "$HOME/.local/bin/n"
+  chmod 0755 "$HOME/.local/bin/n"
+  n_command="$HOME/.local/bin/n"
+fi
+
+if [[ ! -x "$HOME/.n/bin/node" ]]; then
+  N_PREFIX="$HOME/.n" "$n_command" install lts
+fi
+
+if command -v uv >/dev/null 2>&1; then
+  uv_command=$(command -v uv)
+else
+  uv_installer=$(mktemp)
+  trap 'rm -f "$uv_installer"' EXIT
+  curl -fsSL https://astral.sh/uv/install.sh -o "$uv_installer"
+  sh "$uv_installer" --no-modify-path
+  rm -f "$uv_installer"
+  trap - EXIT
+  uv_command="$HOME/.local/bin/uv"
+fi
+
+if ! "$uv_command" python list --managed-python --only-installed | grep -q 'cpython-'; then
+  "$uv_command" python install
+fi

@@ -4,6 +4,7 @@ load '/usr/lib/bats/bats-support/load'
 load '/usr/lib/bats/bats-assert/load'
 
 SOURCE="${CHEZMOI_SOURCE:-/chezmoi-src}"
+export PATH="$HOME/.local/bin:$PATH"
 
 setup() {
     chezmoi apply --source "$SOURCE" --force --refresh-externals 2>/dev/null

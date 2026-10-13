@@ -1,0 +1,14 @@
+FROM fedora:latest
+
+ENV HOME=/home/testuser
+
+RUN dnf install -y chezmoi bats curl tar && \
+    mkdir -p /usr/lib/bats/bats-support /usr/lib/bats/bats-assert && \
+    curl -fsSL https://github.com/bats-core/bats-support/archive/refs/tags/v0.3.0.tar.gz \
+        | tar -xz --strip-components=1 -C /usr/lib/bats/bats-support && \
+    curl -fsSL https://github.com/bats-core/bats-assert/archive/refs/tags/v2.1.0.tar.gz \
+        | tar -xz --strip-components=1 -C /usr/lib/bats/bats-assert && \
+    dnf clean all
+
+RUN mkdir -p "$HOME"
+WORKDIR /home/testuser

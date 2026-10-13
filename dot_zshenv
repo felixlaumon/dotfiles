@@ -7,8 +7,10 @@ export EDITOR=$VISUAL
 # Change config directory
 export XDG_CONFIG_HOME="$HOME/.config"
 
-# Auto-update zinit
-ZGEN_RESET_ON_CHANGE=(${HOME}/.zshrc ${HOME}/.zshrc.local ${HOME}/.zshenv ${HOME}/.zshenv.local)
+# Rebuild zgenom's init script when an existing startup file changes.
+ZGEN_RESET_ON_CHANGE=(${HOME}/.zshrc ${HOME}/.zshenv)
+[[ -f ${HOME}/.zshrc.local ]] && ZGEN_RESET_ON_CHANGE+=(${HOME}/.zshrc.local)
+[[ -f ${HOME}/.zshenv.local ]] && ZGEN_RESET_ON_CHANGE+=(${HOME}/.zshenv.local)
 
 # Override system executables with local ones
 export PATH=$HOME/.cargo/bin:$HOME/local/bin:$HOME/.local/bin:$PATH
