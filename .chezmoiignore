@@ -1,1 +1,7 @@
 AGENTS.md
+README.md
+.gitignore
+.pre-commit-config.yaml
+.chezmoiexternal.toml
+.chezmoiignore
+test/

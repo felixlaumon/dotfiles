@@ -1,0 +1,135 @@
+# herdr configuration
+# Place this file at ~/.config/herdr/config.toml
+
+# Show first-run notification setup on startup.
+# Missing also shows onboarding; set false after you've chosen.
+# onboarding = true
+
+[theme]
+[terminal]
+[update]
+[keys]
+goto = "prefix+g"
+prefix = "ctrl+a"
+
+detach = "prefix+d"
+
+new_worktree = "prefix+shift+t"
+
+new_workspace = "prefix+c"
+close_workspace = "prefix+&"
+rename_workspace = "prefix+shift+w"
+
+new_tab = "prefix+t"
+rename_tab = "prefix+shift+r"
+switch_tab = "prefix+1..9"
+close_tab = "prefix+w"
+
+rename_pane = "prefix+shift+p"
+close_pane = "prefix+x"
+focus_pane_left = "ctrl+h"
+focus_pane_down = "ctrl+j"
+focus_pane_up = "ctrl+k"
+focus_pane_right = "ctrl+l"
+
+split_vertical = "prefix+v"
+split_horizontal = "prefix+h"
+
+# help = "prefix+?"
+# settings = "prefix+s"
+# reload_config = "prefix+shift+r"
+# open_notification_target = "prefix+o"
+# workspace_picker = "prefix+w"
+# open_worktree = ""    # optional, unset by default
+# remove_worktree = ""  # optional, unset by default; opens confirmation
+# previous_workspace = "" # optional, unset by default
+# next_workspace = ""     # optional, unset by default
+# previous_agent = ""     # optional, unset by default
+# next_agent = ""         # optional, unset by default
+# focus_agent = ""        # optional indexed binding, e.g. "prefix+alt+1..9"
+# remote_image_paste = "ctrl+v" # only active in herdr --remote; empty disables raw-key image paste
+# previous_tab = "prefix+p"
+# next_tab = "prefix+n"
+# switch_workspace = ""   # optional indexed binding, e.g. "prefix+shift+1..9"
+# edit_scrollback = "prefix+e"
+# cycle_pane_next = "prefix+tab"
+# cycle_pane_previous = "prefix+shift+tab"
+# last_pane = ""          # optional, unset by default; bind e.g. "prefix+tab" for global back-and-forth
+# zoom = "prefix+z"       # legacy alias: fullscreen
+# resize_mode = "prefix+r"
+# toggle_sidebar = "prefix+b"
+
+# Navigate-mode movement. These local shortcuts win while navigate mode is open.
+# They are independent from focus_pane_*. Do not include prefix+, esc, enter, tab, or 1..9 here.
+# navigate_workspace_up = "up"
+# navigate_workspace_down = "down"
+# navigate_pane_left = "h"      # left arrow always focuses the pane to the left
+# navigate_pane_down = "j"
+# navigate_pane_up = "k"
+# navigate_pane_right = "l"     # right arrow always focuses the pane to the right
+
+[[keys.command]]
+key = "prefix+shift+g"
+type = "popup"
+command = "lazygit"
+width = "80%"
+height = "80%"
+
+[worktrees]
+directory = "~/.herdr/worktrees"
+
+[ui]
+sidebar_width = 50
+sidebar_min_width = 30
+sidebar_max_width = 50
+
+sidebar_start_collapsed = false
+sidebar_collapsed_mode = "compact"
+
+mouse_capture = true
+copy_on_select = true
+
+prompt_new_tab_name = false
+prompt_new_workspace_name = false
+
+pane_borders = true
+pane_scrollbars = true
+pane_gaps = false
+
+[ui.sidebar.agents]
+# Blank rows between agent entries. Set to 1 to restore the previous spacing.
+row_gap = 0
+rows = [["state_icon", "workspace", "tab"], ["terminal_title_stripped"]]
+
+[ui.sidebar.spaces]
+row_gap = 1
+rows = [["state_icon", "workspace", "branch"], ["git_status"]]
+
+# Background notification popup delivery
+[ui.toast]
+delivery = "system"
+delay_seconds = 1
+
+[ui.toast.herdr]
+position = "bottom-right"
+
+[ui.toast.clipboard]
+enabled = true
+position = "bottom-right"
+
+[ui.sound]
+enabled = true
+
+[session]
+resume_agents_on_restore = true
+
+[remote]
+manage_ssh_config = true
+
+[experimental]
+pane_history = true
+
+[advanced]
+# Maximum scrollback buffer size in bytes retained per pane terminal.
+# Matches Ghostty's default scrollback-limit behavior.
+scrollback_limit_bytes = 10000000
