@@ -39,7 +39,7 @@ chezmoi diff
 chezmoi apply
 ```
 
-On the first apply, chezmoi installs any missing command-line tools used by these configs: zsh, tmux, Neovim, git, fzf, ripgrep, zoxide, and tig. It also installs `n` and `uv` only when missing, then uses them to install Node.js LTS and a managed Python interpreter only when those runtimes are missing. On Debian and Ubuntu, Neovim is upgraded to the upstream stable release when the repository version is older than 0.11.2, which this config requires. On Linux, the install script uses `sudo` when needed; on macOS, it uses Homebrew. The tmux Plugin Manager and zgenom are downloaded by chezmoi as well. GUI terminal apps such as Ghostty, Kitty, and WezTerm remain separate installs.
+On the first apply, chezmoi installs any missing command-line tools used by these configs: zsh, tmux, Neovim, git, git-lfs, fzf, ripgrep, zoxide, tig, bat, eza, lazygit, aria2, mosh, rsync, netcat, and pre-commit. It also installs `n` and `uv` only when missing, then uses them to install Node.js LTS and a managed Python interpreter only when those runtimes are missing. On Debian and Ubuntu, Neovim is upgraded to the upstream stable release when the repository version is older than 0.11.2, which this config requires. On Linux, the install script uses `sudo` when needed; on macOS, it uses Homebrew. Where a distribution package is unavailable (such as lazygit on Ubuntu) or names differ (such as `batcat` on Debian and Ubuntu), the install script installs the upstream binary or links the command into `~/.local/bin`. The tmux Plugin Manager and zgenom are downloaded by chezmoi as well. GUI terminal apps such as Ghostty, Kitty, and WezTerm remain separate installs.
 
 ## Update and edit
 

@@ -4,7 +4,7 @@ load '/usr/lib/bats/bats-support/load'
 load '/usr/lib/bats/bats-assert/load'
 
 SOURCE="${CHEZMOI_SOURCE:-/chezmoi-src}"
-export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$HOME/.n/bin:$PATH"
 
 setup() {
     chezmoi apply --source "$SOURCE" --force --refresh-externals 2>/dev/null
@@ -27,6 +27,30 @@ setup() {
         "$HOME/tools/zgenom/zgenom.zsh"; do
         [ -f "$f" ]
     done
+}
+
+@test "required CLI tools are available" {
+    for tool in aria2c bat eza fzf git git-lfs lazygit mosh nc n pre-commit rg rsync tig tmux uv zoxide zsh; do
+        run command -v "$tool"
+        assert_success "missing tool: $tool"
+    done
+
+    run command -v n
+    assert_output "$HOME/.local/bin/n"
+
+    run command -v node
+    assert_output "$HOME/.n/bin/node"
+
+    run node --version
+    assert_success "node failed to run"
+
+    for tool in bat eza lazygit uv; do
+        run "$tool" --version
+        assert_success "$tool failed to run"
+    done
+
+    run uv python list --managed-python --only-installed
+    assert_output --partial "cpython-"
 }
 
 @test "zsh configs pass syntax check" {

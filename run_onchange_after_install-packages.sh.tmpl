@@ -2,8 +2,10 @@
 
 set -euo pipefail
 
+mkdir -p "$HOME/.local/bin"
+
 {{- if eq .chezmoi.os "darwin" }}
-brew install fzf git neovim ripgrep tig tmux unzip zoxide zsh
+brew install aria2 bat eza fzf git git-lfs lazygit mosh neovim pre-commit ripgrep rsync tig tmux unzip zoxide zsh
 {{- else if eq .chezmoi.os "linux" }}
 run_privileged() {
   if [ "$(id -u)" -eq 0 ]; then
@@ -26,12 +28,18 @@ package_is_installed() {
 case "{{ .chezmoi.osRelease.id }}" in
   arch)
     package_manager=pacman
+    packages=(aria2 bat curl eza fzf git git-lfs lazygit mosh neovim openbsd-netcat pre-commit ripgrep rsync tig tmux unzip zoxide zsh)
     ;;
   fedora)
     package_manager=dnf
+    packages=(aria2 bat curl eza fzf git git-lfs lazygit libatomic mosh neovim nmap-ncat pre-commit ripgrep rsync tig tmux unzip zoxide zsh)
     ;;
   debian|ubuntu)
     package_manager=apt-get
+    packages=(aria2 bat curl eza fzf git git-lfs mosh neovim netcat-openbsd pre-commit ripgrep rsync tig tmux unzip zoxide zsh)
+    if [[ "{{ .chezmoi.osRelease.id }}" == "debian" ]]; then
+      packages+=(lazygit)
+    fi
     ;;
   *)
     printf 'Automatic package installation is not configured for Linux distribution: %s\n' \
@@ -40,7 +48,6 @@ case "{{ .chezmoi.osRelease.id }}" in
     ;;
 esac
 
-packages=(curl fzf git neovim ripgrep tig tmux unzip zoxide zsh)
 missing_packages=()
 for package in "${packages[@]}"; do
   if ! package_is_installed "$package"; then
@@ -60,7 +67,6 @@ if ((${#missing_packages[@]})); then
 fi
 
 if [[ "{{ .chezmoi.osRelease.id }}" == "debian" || "{{ .chezmoi.osRelease.id }}" == "ubuntu" ]]; then
-  mkdir -p "$HOME/.local/bin"
   installed_nvim_version=$(nvim --version | sed -n '1s/^NVIM v//p')
   minimum_nvim_version=0.11.2
   oldest_version=$(printf '%s\n' "$minimum_nvim_version" "$installed_nvim_version" | sort -V | head -n1)
@@ -85,9 +91,31 @@ if [[ "{{ .chezmoi.osRelease.id }}" == "debian" || "{{ .chezmoi.osRelease.id }}"
     ln -sfn "$nvim_dir/bin/nvim" "$HOME/.local/bin/nvim"
   fi
 fi
+
+if ! command -v lazygit >/dev/null 2>&1 && [ ! -x "$HOME/.local/bin/lazygit" ]; then
+  lazygit_version=0.68.0
+  case "$(uname -m)" in
+    x86_64) lazygit_arch=x86_64 ;;
+    aarch64|arm64) lazygit_arch=arm64 ;;
+    *)
+      printf 'Lazygit is required; no upstream archive is configured for %s\n' "$(uname -m)" >&2
+      exit 1
+      ;;
+  esac
+
+  lazygit_archive=$(mktemp)
+  trap 'rm -f "$lazygit_archive"' EXIT
+  curl -fsSL "https://github.com/jesseduffield/lazygit/releases/download/v${lazygit_version}/lazygit_${lazygit_version}_linux_${lazygit_arch}.tar.gz" -o "$lazygit_archive"
+  tar -xzf "$lazygit_archive" -C "$HOME/.local/bin" lazygit
+  rm -f "$lazygit_archive"
+  trap - EXIT
+fi
+
+if ! command -v bat >/dev/null 2>&1 && [ ! -x "$HOME/.local/bin/bat" ] && command -v batcat >/dev/null 2>&1; then
+  ln -sf "$(command -v batcat)" "$HOME/.local/bin/bat"
+fi
 {{- end }}
 
-mkdir -p "$HOME/.local/bin"
 if command -v n >/dev/null 2>&1; then
   n_command=$(command -v n)
 else
