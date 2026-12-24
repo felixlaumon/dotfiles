@@ -9,7 +9,7 @@ for distro in arch debian ubuntu fedora; do
     dockerfile="Dockerfile.$distro"
 
     echo "=== Building Docker image: $image ==="
-    docker build -t "$image" -f "$dockerfile" .
+    docker build --pull --no-cache -t "$image" -f "$dockerfile" .
 
     echo "=== Running tests: $distro ==="
     docker run --rm \

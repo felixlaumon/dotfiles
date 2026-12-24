@@ -30,4 +30,3 @@ repos:
         language: system
         files: '^(dot_|\.chezmoiexternal)'
         pass_filenames: false
-        stages: [pre-push]
