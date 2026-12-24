@@ -25,8 +25,8 @@ repos:
         types: [text]
 
       - id: tests
-        name: smoke tests (Arch)
+        name: smoke tests (all distros)
         entry: test/run-test.sh
         language: system
-        files: '^(dot_|\.chezmoiexternal)'
+        files: '^(dot_|\.chezmoiexternal|run_onchange_|test/)'
         pass_filenames: false
